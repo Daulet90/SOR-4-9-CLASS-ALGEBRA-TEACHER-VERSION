@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БЖБ №4 · Алгебра 9Ә · Мұғалімге арналған нұсқа</title>
+<style>
+  :root{--ink:#1f2a37;--muted:#5b6675;--line:#d7dce3;--bg:#f6f7f9;--accent:#1d3a6b;--soft:#e8eef7;--ok:#1e6b3a;--okbg:#eaf5ee}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Georgia,serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;margin-bottom:16px}
+  h1{font-size:24px;margin:0 0 4px;text-align:center}
+  h2{font-size:20px;margin:0 0 10px;color:var(--accent)}
+  .sub{text-align:center;color:var(--muted);margin:2px 0}
+  .ru{font-style:italic;color:var(--muted);font-size:16px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap;font-family:Arial,Helvetica,sans-serif}
+  .tab{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:8px 18px;border-radius:4px;cursor:pointer;font-size:15px}
+  .tab.on{background:var(--accent);color:#fff}
+  .qhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+  .qhead h3{margin:0;font-size:19px}
+  .pts{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--muted)}
+  .goal{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:var(--accent);background:var(--soft);display:inline-block;padding:2px 8px;border-radius:3px;margin-bottom:8px}
+  .sol{border-left:3px solid var(--soft);padding:4px 0 4px 14px;margin:10px 0}
+  .sol b.t{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--muted);font-weight:normal;display:block;margin-bottom:2px}
+  .ans{background:var(--okbg);border:1px solid #bfe0cb;color:var(--ok);padding:6px 12px;border-radius:4px;margin-top:8px;display:inline-block}
+  .acc{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:var(--muted);margin-top:4px}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td,th{border:1px solid #b9c1cc;padding:6px 8px;vertical-align:top;text-align:left}
+  th{background:var(--soft)}
+  td.c{text-align:center}
+  .keytbl td,.keytbl th{text-align:center}
+  .btn{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:8px 16px;border-radius:4px;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-size:14px}
+  .scale td{text-align:center}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .tabs,.noprint{display:none!important}
+    .card{border:none;padding:6px 0;margin:0;page-break-inside:avoid}
+    .vblock{display:block!important;page-break-after:always}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Бөлім бойынша жиынтық бағалау №4</h1>
+    <p class="sub">Пән: <b>Алгебра</b> · 9Ә сынып · <b>Мұғалімге арналған нұсқа</b> (шешу жолдары, жауаптар, бағалау критерийлері)</p>
+    <p class="sub"><i>«Шексіз кемімелі геометриялық прогрессия. Мәтінді есептерді шығару»</i></p>
+    <p class="sub ru">Версия для учителя: разбор решений, ответы, критерии оценивания и дескрипторы</p>
+    <p class="sub" style="font-size:16px">Математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</p>
+    <p class="sub" style="font-size:15px">Орындау уақыты – 25 минут · Ең жоғары балл – 13</p>
+    <div class="tabs">
+      <button class="tab on" data-v="1">1-нұсқа</button>
+      <button class="tab" data-v="2">2-нұсқа</button>
+      <button class="tab" data-v="k">Жауаптар кілті</button>
+      <button class="tab" data-v="c">Бағалау критерийлері</button>
+      <button class="tab" data-v="all">Барлығы (басып шығару)</button>
+    </div>
+  </div>
+
+  <div id="v1" class="vblock"></div>
+  <div id="v2" class="vblock"></div>
+  <div id="vk" class="vblock"></div>
+  <div id="vc" class="vblock"></div>
+</div>
+
+<script>
+const f = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const G1 = "9.2.3.8 – шексіз кемімелі ГП қосындысының формуласын периодты ондық бөлшекті жай бөлшекке айналдыру үшін қолдану";
+const G2 = "9.2.3.9 – шексіз кемімелі ГП қосындысының формуласын есептер шығаруда қолдану";
+const G3 = "9.4.2.2 – геометриялық және арифметикалық прогрессияларға байланысты мәтінді есептерді шығару";
+const FS = `S = ${f("b<sub>1</sub>","1 − q")}, |q| &lt; 1`;
+
+const DATA = {
+1: [
+ {n:1, pts:1, goal:G2,
+  text:`Шексіз кемімелі геометриялық прогрессияның бірінші мүшесі b<sub>1</sub> = 12, еселігі q = ${f(1,3)}. Прогрессияның қосындысын табыңыз.`,
+  ru:`Первый член бесконечно убывающей ГП b₁ = 12, знаменатель q = 1/3. Найдите сумму прогрессии.`,
+  sol:[ {t:"Шешуі", h:`${FS}<br>S = ${f(12,"1 − "+f(1,3))} = ${f(12,f(2,3))} = 12 · ${f(3,2)} = 18`} ],
+  ans:[["S","18"]] },
+ {n:2, pts:2, goal:G1,
+  text:`0,(36) периодты ондық бөлшегі 0,36 + 0,0036 + 0,000036 + … шексіз кемімелі ГП қосындысы түрінде жазылған. а) Еселігін табыңыз. ә) 0,(36) бөлшегін жай бөлшекке айналдырыңыз.`,
+  ru:`0,(36) записана как сумма бесконечно убывающей ГП. а) Найдите знаменатель. б) Обратите 0,(36) в обыкновенную дробь.`,
+  sol:[ {t:"а)", h:`b<sub>1</sub> = 0,36; b<sub>2</sub> = 0,0036 → q = ${f("0,0036","0,36")} = 0,01 = ${f(1,100)}`},
+        {t:"ә)", h:`S = ${f("0,36","1 − 0,01")} = ${f("0,36","0,99")} = ${f(36,99)} = ${f(4,11)}`} ],
+  ans:[["а) q","0,01 (1/100)"],["ә)","4/11"]], acc:"ә) бөлігінде тек қысқартылмайтын бөлшек қабылданады (36/99 – қабылданбайды)." },
+ {n:3, pts:2, goal:G1,
+  text:`0,2(3) периодты ондық бөлшегін жай бөлшекке айналдырыңыз. а) Дұрыс өрнекті таңдаңыз. ә) Қысқартылмайтын жай бөлшек түрінде жазыңыз.`,
+  ru:`Обратите 0,2(3) в обыкновенную дробь. а) Выберите верное выражение. б) Запишите несократимую дробь.`,
+  sol:[ {t:"а)", h:`0,2(3) = 0,2 + 0,03 + 0,003 + … ; периодты бөлігі: b<sub>1</sub> = 0,03, q = 0,1.<br>Дұрыс өрнек: <b>A)</b> 0,2 + ${f("0,03","1 − 0,1")}<br><span class="acc">Жиі қате: B) – b₁ = 0,3 деп алу; C) – бүкіл бөлшекті таза периодты деп санау; D) – 0,2 бөлігін ұмыту.</span>`},
+        {t:"ә)", h:`0,2 + ${f("0,03","0,9")} = ${f(2,10)} + ${f(3,90)} = ${f(18,90)} + ${f(3,90)} = ${f(21,90)} = ${f(7,30)}`} ],
+  ans:[["а)","A"],["ә)","7/30"]], acc:"ә) бөлігінде тек қысқартылмайтын бөлшек қабылданады (21/90 – қабылданбайды)." },
+ {n:4, pts:2, goal:G2,
+  text:`Шексіз кемімелі ГП қосындысы S = 24, бірінші мүшесі b<sub>1</sub> = 16. а) q табыңыз. ә) b<sub>3</sub> табыңыз.`,
+  ru:`Сумма бесконечно убывающей ГП S = 24, b₁ = 16. а) Найдите q. б) Найдите b₃.`,
+  sol:[ {t:"а)", h:`${f(16,"1 − q")} = 24 ⇒ 1 − q = ${f(16,24)} = ${f(2,3)} ⇒ q = ${f(1,3)}`},
+        {t:"ә)", h:`b<sub>3</sub> = b<sub>1</sub>q<sup>2</sup> = 16 · ${f(1,9)} = ${f(16,9)}`} ],
+  ans:[["а) q","1/3"],["ә) b₃","16/9"]], acc:"Тең бөлшектер қабылданады (мысалы 2/6). Жуықталған ондық бөлшек (0,33; 1,78) қабылданбайды." },
+ {n:5, pts:2, goal:G2,
+  text:`Доп 10 м биіктіктен түсіп кетті. Әр соғылғаннан кейін алдыңғы биіктігінің жартысына көтеріледі. Көтерілу биіктіктері 5; 2,5; 1,25; … ШКГП құрайды. а) Көтерілу биіктіктерінің қосындысы. ә) Доп тоқтағанға дейінгі толық жол.`,
+  ru:`Мяч падает с 10 м, каждый раз поднимается на половину предыдущей высоты. а) Сумма высот подъёмов. б) Полный путь мяча до остановки.`,
+  sol:[ {t:"а)", h:`b<sub>1</sub> = 5, q = ${f(1,2)}: S = ${f(5,"1 − "+f(1,2))} = 10 (м)`},
+        {t:"ә)", h:`Доп әр көтерілген биіктіктен қайта түседі, сондықтан әр биіктік екі рет жүріледі:<br>L = 10 + 2 · 10 = 30 (м)<br><span class="acc">Жиі қате: 10 + 10 = 20 (түсу жолын ескермеу).</span>`} ],
+  ans:[["а)","10 м"],["ә)","30 м"]] },
+ {n:6, pts:2, goal:G3,
+  text:`Амфитеатрдың 1-қатарында 20 орын, әр келесі қатарда 3 орын артық. Барлығы 15 қатар. а) 15-қатардағы орын саны. ә) Барлық орын саны.`,
+  ru:`В первом ряду амфитеатра 20 мест, в каждом следующем на 3 больше, всего 15 рядов. а) Мест в 15-м ряду. б) Всего мест.`,
+  sol:[ {t:"а)", h:`АП: a<sub>1</sub> = 20, d = 3. a<sub>15</sub> = a<sub>1</sub> + 14d = 20 + 42 = 62`},
+        {t:"ә)", h:`S<sub>15</sub> = ${f("(a<sub>1</sub> + a<sub>15</sub>) · 15",2)} = ${f("(20 + 62) · 15",2)} = ${f("82 · 15",2)} = 615`} ],
+  ans:[["а)","62"],["ә)","615"]] },
+ {n:7, pts:2, goal:G3,
+  text:`1-күні жаңалықты 3 адам білді. Әр келесі күні жаңадан білгендер саны 3 есе артады. а) 5-күні неше адам жаңадан білді? ә) 5 күнде барлығы неше адам білді?`,
+  ru:`В 1-й день новость узнали 3 человека, каждый следующий день число новых узнавших втрое больше. а) Сколько узнали в 5-й день? б) Сколько всего за 5 дней?`,
+  sol:[ {t:"а)", h:`ГП: b<sub>1</sub> = 3, q = 3. b<sub>5</sub> = b<sub>1</sub>q<sup>4</sup> = 3 · 81 = 243`},
+        {t:"ә)", h:`S<sub>5</sub> = ${f("b<sub>1</sub>(q<sup>5</sup> − 1)","q − 1")} = ${f("3 · (243 − 1)",2)} = ${f("3 · 242",2)} = 363<br><span class="acc">Тексеру: 3 + 9 + 27 + 81 + 243 = 363</span>`} ],
+  ans:[["а)","243"],["ә)","363"]] }
+],
+2: [
+ {n:1, pts:1, goal:G2,
+  text:`Шексіз кемімелі ГП-ның бірінші мүшесі b<sub>1</sub> = 15, еселігі q = ${f(2,5)}. Прогрессияның қосындысын табыңыз.`,
+  ru:`b₁ = 15, q = 2/5. Найдите сумму бесконечно убывающей ГП.`,
+  sol:[ {t:"Шешуі", h:`${FS}<br>S = ${f(15,"1 − "+f(2,5))} = ${f(15,f(3,5))} = 15 · ${f(5,3)} = 25`} ],
+  ans:[["S","25"]] },
+ {n:2, pts:2, goal:G1,
+  text:`0,(45) = 0,45 + 0,0045 + 0,000045 + … а) Еселігін табыңыз. ә) 0,(45) бөлшегін жай бөлшекке айналдырыңыз.`,
+  ru:`0,(45) как сумма ГП. а) Найдите знаменатель. б) Обратите в обыкновенную дробь.`,
+  sol:[ {t:"а)", h:`q = ${f("0,0045","0,45")} = 0,01 = ${f(1,100)}`},
+        {t:"ә)", h:`S = ${f("0,45","1 − 0,01")} = ${f("0,45","0,99")} = ${f(45,99)} = ${f(5,11)}`} ],
+  ans:[["а) q","0,01 (1/100)"],["ә)","5/11"]], acc:"ә) бөлігінде тек қысқартылмайтын бөлшек қабылданады (45/99 – қабылданбайды)." },
+ {n:3, pts:2, goal:G1,
+  text:`0,1(6) периодты ондық бөлшегін жай бөлшекке айналдырыңыз. а) Дұрыс өрнекті таңдаңыз. ә) Қысқартылмайтын жай бөлшек түрінде жазыңыз.`,
+  ru:`Обратите 0,1(6) в обыкновенную дробь. а) Выберите верное выражение. б) Запишите несократимую дробь.`,
+  sol:[ {t:"а)", h:`0,1(6) = 0,1 + 0,06 + 0,006 + … ; b<sub>1</sub> = 0,06, q = 0,1.<br>Дұрыс өрнек: <b>A)</b> 0,1 + ${f("0,06","1 − 0,1")}`},
+        {t:"ә)", h:`0,1 + ${f("0,06","0,9")} = ${f(1,10)} + ${f(6,90)} = ${f(9,90)} + ${f(6,90)} = ${f(15,90)} = ${f(1,6)}`} ],
+  ans:[["а)","A"],["ә)","1/6"]], acc:"ә) бөлігінде тек қысқартылмайтын бөлшек қабылданады (15/90 – қабылданбайды)." },
+ {n:4, pts:2, goal:G2,
+  text:`Шексіз кемімелі ГП қосындысы S = 50, бірінші мүшесі b<sub>1</sub> = 40. а) q табыңыз. ә) b<sub>3</sub> табыңыз.`,
+  ru:`S = 50, b₁ = 40. а) Найдите q. б) Найдите b₃.`,
+  sol:[ {t:"а)", h:`${f(40,"1 − q")} = 50 ⇒ 1 − q = ${f(40,50)} = ${f(4,5)} ⇒ q = ${f(1,5)}`},
+        {t:"ә)", h:`b<sub>3</sub> = 40 · ${f(1,25)} = ${f(40,25)} = ${f(8,5)}`} ],
+  ans:[["а) q","1/5 (0,2)"],["ә) b₃","8/5 (1,6)"]], acc:"Бұл нұсқада жауаптар ақырлы ондық бөлшек болғандықтан 0,2 және 1,6 те қабылданады." },
+ {n:5, pts:2, goal:G2,
+  text:`Доп 12 м биіктіктен түсіп кетті. Әр соғылғаннан кейін алдыңғы биіктігінің ${f(1,3)} бөлігіне көтеріледі. Көтерілу биіктіктері 4; ${f(4,3)}; ${f(4,9)}; … а) Көтерілу биіктіктерінің қосындысы. ә) Толық жол.`,
+  ru:`Мяч падает с 12 м, поднимается на 1/3 предыдущей высоты. а) Сумма высот подъёмов. б) Полный путь.`,
+  sol:[ {t:"а)", h:`b<sub>1</sub> = 4, q = ${f(1,3)}: S = ${f(4,f(2,3))} = 6 (м)`},
+        {t:"ә)", h:`L = 12 + 2 · 6 = 24 (м)<br><span class="acc">Жиі қате: 12 + 6 = 18.</span>`} ],
+  ans:[["а)","6 м"],["ә)","24 м"]] },
+ {n:6, pts:2, goal:G3,
+  text:`Амфитеатрдың 1-қатарында 18 орын, әр келесі қатарда 2 орын артық. Барлығы 20 қатар. а) 20-қатардағы орын саны. ә) Барлық орын саны.`,
+  ru:`В первом ряду 18 мест, в каждом следующем на 2 больше, всего 20 рядов. а) Мест в 20-м ряду. б) Всего мест.`,
+  sol:[ {t:"а)", h:`a<sub>20</sub> = 18 + 19 · 2 = 56`},
+        {t:"ә)", h:`S<sub>20</sub> = ${f("(18 + 56) · 20",2)} = 74 · 10 = 740`} ],
+  ans:[["а)","56"],["ә)","740"]] },
+ {n:7, pts:2, goal:G3,
+  text:`1-күні жаңалықты 2 адам білді. Әр келесі күні жаңадан білгендер саны 4 есе артады. а) 5-күні неше адам жаңадан білді? ә) 5 күнде барлығы неше адам білді?`,
+  ru:`В 1-й день узнали 2 человека, каждый следующий день новых в 4 раза больше. а) Сколько в 5-й день? б) Сколько всего за 5 дней?`,
+  sol:[ {t:"а)", h:`b<sub>5</sub> = 2 · 4<sup>4</sup> = 2 · 256 = 512`},
+        {t:"ә)", h:`S<sub>5</sub> = ${f("2 · (4<sup>5</sup> − 1)","4 − 1")} = ${f("2 · 1023",3)} = 682<br><span class="acc">Тексеру: 2 + 8 + 32 + 128 + 512 = 682</span>`} ],
+  ans:[["а)","512"],["ә)","682"]] }
+]};
+
+function renderVariant(v){
+  let h = `<div class="card"><h2>${v}-нұсқа · шешу жолдары мен жауаптар</h2><p class="ru" style="margin:0">Вариант ${v}: решения и ответы</p></div>`;
+  DATA[v].forEach(t => {
+    h += `<div class="card">
+      <div class="qhead"><h3>${t.n}-тапсырма</h3><span class="pts">[${t.pts} балл]</span></div>
+      <div class="goal">${t.goal}</div>
+      <div>${t.text}</div>
+      <div class="ru">${t.ru}</div>
+      ${t.sol.map(s => `<div class="sol"><b class="t">${s.t}</b>${s.h}</div>`).join("")}
+      <div class="ans"><b>Жауабы:</b> ${t.ans.map(a => a[0]+" = "+a[1]).join("; &nbsp;")}</div>
+      ${t.acc ? `<div class="acc">Ескерту: ${t.acc}</div>` : ""}
+    </div>`;
+  });
+  return h;
+}
+
+function renderKey(){
+  const rows = [];
+  DATA[1].forEach((t,i) => {
+    t.ans.forEach((a,j) => rows.push(`<tr>${j===0?`<td rowspan="${t.ans.length}">${t.n}</td>`:""}<td>${a[0]}</td><td>${a[1]}</td><td>${DATA[2][i].ans[j][1]}</td><td>1</td></tr>`));
+  });
+  return `<div class="card"><h2>Жауаптар кілті</h2><p class="ru" style="margin-top:-6px">Ключ ответов</p>
+  <table class="keytbl"><tr><th>№</th><th>Бөлігі</th><th>1-нұсқа</th><th>2-нұсқа</th><th>Балл</th></tr>
+  ${rows.join("")}
+  <tr><th colspan="4" style="text-align:right">Барлығы</th><th>13</th></tr></table>
+  <p class="acc">Тест бетін жасырған жағдайда жалпы балдан 1 балл шегеріледі (бір рет немесе одан көп – бәрібір 1 балл).</p></div>`;
+}
+
+function renderCriteria(){
+  const D = [
+   ["Периодты ондық бөлшекті жай бөлшекке айналдыру үшін шексіз кемімелі ГП қосындысының формуласын қолданады", "9.2.3.8", [
+     [2,"периодты бөлшекті құрайтын ГП-ның еселігін анықтайды",1],
+     [2,"ШКГП қосындысының формуласын қолданып, таза периодты бөлшекті қысқартылмайтын жай бөлшекке айналдырады",1],
+     [3,"аралас периодты бөлшекті ГП қосындысы арқылы дұрыс өрнектейді",1],
+     [3,"аралас периодты бөлшекті қысқартылмайтын жай бөлшекке айналдырады",1]]],
+   ["Шексіз кемімелі ГП қосындысының формуласын есептер шығаруда қолданады", "9.2.3.9", [
+     [1,"бірінші мүшесі мен еселігі бойынша ШКГП қосындысын табады",1],
+     [4,"қосындысы мен бірінші мүшесі бойынша еселігін табады",1],
+     [4,"ГП-ның n-ші мүшесінің формуласын қолданып, көрсетілген мүшесін табады",1],
+     [5,"есеп шартынан ШКГП-ны анықтап, оның қосындысын табады",1],
+     [5,"есептің мағынасын ескеріп (түсу және көтерілу жолы), толық жолды табады",1]]],
+   ["Геометриялық және арифметикалық прогрессияларға байланысты мәтінді есептерді шығарады", "9.4.2.2", [
+     [6,"АП-ның n-ші мүшесінің формуласын қолданады",1],
+     [6,"АП-ның алғашқы n мүшесінің қосындысын табады",1],
+     [7,"ГП-ның n-ші мүшесінің формуласын қолданады",1],
+     [7,"ГП-ның алғашқы n мүшесінің қосындысын табады",1]]]
+  ];
+  let rows = "";
+  D.forEach(([crit, code, ds]) => {
+    ds.forEach((d,k) => {
+      rows += `<tr>${k===0?`<td rowspan="${ds.length}"><b>${crit}</b><br><span class="acc">${code}</span></td>`:""}<td class="c">${d[0]}</td><td>${d[1]}</td><td class="c">${d[2]}</td></tr>`;
+    });
+  });
+  return `<div class="card"><h2>Бағалау критерийлері мен дескрипторлар</h2><p class="ru" style="margin-top:-6px">Критерии оценивания и дескрипторы</p>
+  <table><tr><th style="width:34%">Бағалау критерийі</th><th>Тапсырма №</th><th>Дескриптор<br><span class="ru" style="font-size:13px">Білім алушы</span></th><th>Балл</th></tr>
+  ${rows}
+  <tr><th colspan="3" style="text-align:right">Жалпы балл</th><th class="c">13</th></tr></table>
+
+  <h2 style="margin-top:20px">Ойлау дағдыларының деңгейлері</h2>
+  <table><tr><th>Деңгей</th><th>Тапсырмалар</th><th>Балл</th></tr>
+  <tr><td>Білу және түсіну</td><td class="c">1, 2</td><td class="c">3</td></tr>
+  <tr><td>Қолдану</td><td class="c">3, 4, 6</td><td class="c">6</td></tr>
+  <tr><td>Жоғары деңгей дағдылары</td><td class="c">5, 7</td><td class="c">4</td></tr></table>
+
+  <h2 style="margin-top:20px">Ұсынылатын балдарды бағаға ауыстыру шкаласы</h2>
+  <p class="ru" style="margin-top:-6px">Ориентировочно; при необходимости скорректируйте по школьному положению</p>
+  <table class="scale"><tr><th>Балл</th><th>Пайыз</th><th>Деңгей</th></tr>
+  <tr><td>11 – 13</td><td>85 – 100%</td><td>Жоғары</td></tr>
+  <tr><td>8 – 10</td><td>65 – 84%</td><td>Орта</td></tr>
+  <tr><td>5 – 7</td><td>40 – 64%</td><td>Төмен</td></tr>
+  <tr><td>0 – 4</td><td>0 – 39%</td><td>Ұпай жеткіліксіз</td></tr></table>
+
+  <h2 style="margin-top:20px">Рубрика (ата-аналарға ақпарат беру үшін)</h2>
+  <table><tr><th>Критерий</th><th>Төмен</th><th>Орта</th><th>Жоғары</th></tr>
+  <tr><td>Периодты бөлшекті жай бөлшекке айналдыру</td><td>ГП-ның еселігін анықтауда және бөлшекті айналдыруда қиналады</td><td>Таза периодты бөлшекті айналдырады, аралас периодты бөлшекте қателеседі</td><td>Кез келген периодты бөлшекті ШКГП қосындысы арқылы жай бөлшекке айналдырады</td></tr>
+  <tr><td>ШКГП қосындысының формуласын қолдану</td><td>Формуланы тек дайын мәндермен қолданады немесе қолдануда қателеседі</td><td>Қосындыны, еселікті табады; мәтінді есепте қателер жібереді</td><td>Формуланы есептің кез келген түрінде, оның ішінде мәтінді есепте дұрыс қолданады</td></tr>
+  <tr><td>Прогрессияларға байланысты мәтінді есептер</td><td>Прогрессия түрін анықтауда қиналады</td><td>n-ші мүшесін табады, қосындыны табуда қателеседі</td><td>АП мен ГП формулаларын мәтінді есептерде дұрыс қолданады</td></tr></table>
+  </div>`;
+}
+
+document.getElementById("v1").innerHTML = renderVariant(1);
+document.getElementById("v2").innerHTML = renderVariant(2);
+document.getElementById("vk").innerHTML = renderKey();
+document.getElementById("vc").innerHTML = renderCriteria() +
+  `<div class="center noprint" style="text-align:center"><button class="btn" onclick="window.print()">Басып шығару / PDF</button></div>`;
+
+const blocks = {1:"v1",2:"v2",k:"vk",c:"vc"};
+function show(v){
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.v===v));
+  Object.entries(blocks).forEach(([k,id]) => document.getElementById(id).style.display = (v==="all"||v===k) ? "block" : "none");
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => show(b.dataset.v)));
+show("1");
+</script>
+</body>
+</html>
